@@ -37,7 +37,7 @@ class ProductRepository implements ProductRepositoryInterface
 
     public function findById($id): ?product
     {
-        return Product::find($id);
+        return Product::with('attributes')->findOrFail($id);
     }
 
     public function create(array $data): Product

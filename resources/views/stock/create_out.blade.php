@@ -43,8 +43,10 @@
                     <textarea name="notes" id="notes" rows="4" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5">{{ old('notes') }}</textarea>
                 </div>
 
-                <a href="{{ url()->previous() }}" class="btn btn-secondary">Batal</a>
-                <button type="submit" class="btn btn-primary">Simpan & Ajukan Konfirmasi</button>
+                <a href="{{ url()->previous() }}" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded-md text-sm">
+                Batal</a>
+                <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded-md text-sm">
+                    Simpan & Ajukan Konfirmasi</button>
             </form>
         </div>
     </div>

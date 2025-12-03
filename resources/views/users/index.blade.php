@@ -42,8 +42,8 @@
                                 <span class="inline-block px-2 py-0.5 text-xs font-medium rounded-full {{ $roleClass }}">{{ ucfirst($user->role) }}</span>
                             </td>
                             <td class="px-3 py-3 align-top text-right">
-                                <div class="inline-flex items-center justify-end space-x-2">
-                                    <a href="{{ route('users.edit', $user->id) }}" class="inline-flex items-center px-3 py-1.5 bg-yellow-50 text-yellow-800 rounded-md text-sm hover:bg-yellow-100">Edit</a>
+                                 <div class="inline-flex items-center justify-end space-x-2">
+                                    {{-- <a href="{{ route('users.edit', $user->id) }}" class="inline-flex items-center px-3 py-1.5 bg-yellow-50 text-yellow-800 rounded-md text-sm hover:bg-yellow-100">Edit</a>--}}
                                     <form action="{{ route('users.destroy', $user->id) }}" method="POST" class="inline">
                                         @csrf
                                         @method('DELETE')

@@ -13,6 +13,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\StockHistoryController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\StockOpnameController;
+use App\Http\Controllers\StockController;
 
 /*
 |--------------------------------------------------------------------------
@@ -79,6 +80,15 @@ Route::middleware(['auth', 'role:manager,admin'])->group(function () {
     Route::get('/stock-opname', [StockOpnameController::class, 'index'])->name('stock_opname.index');
     //Rute proses simpan hasil stock opname
     Route::post('/stock-opname', [StockOpnameController::class, 'store'])->name('stock_opname.store');
+    //rute untuk konfirmasi stok
+    Route::get('/stock/confirmation', [StockTransactionController::class, 'indexPending'])
+    ->name('index.stock');
+    //rute untuk tombol konfirmnya
+    Route::patch('/stock/confirm/{transaction}', [StockTransactionController::class, 'confirmTransaction'])
+    ->name('stock.confirmIn');
+    //rute untuk cancel
+    Route::delete('/stock/cancel/{transaction}', [StockTransactionController::class, 'cancelTransaction'])
+    ->name('stock.cancelIn');
 });
 
 //Rute untuk staff

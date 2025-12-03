@@ -10,10 +10,10 @@
             <form action="{{ route('suppliers.store') }}" method="POST">
                 @csrf
 
-                {{-- Tampilkan Error Validasi (jika ada) --}}
+                {{-- Tampilkan Error Validasi --}}
                 @if ($errors->any())
-                    <div class="alert alert-danger mb-4">
-                        <strong>Waduh, ada yang salah:</strong>
+                    <div class="text-red-600 text-sm mt-1">
+                        <strong>Oopps, Something wrong:</strong>
                         <ul>
                             @foreach ($errors->all() as $error)
                                 <li>{{ $error }}</li>
@@ -29,8 +29,8 @@
                 </div>
 
                 <div class="mb-4">
-                    <label for="contact" class="block mb-2 text-sm font-medium">Kontak (HP/Email)</label>
-                    <input type="text" name="contact" id="contact" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5" value="{{ old('contact') }}">
+                    <label for="phone" class="block mb-2 text-sm font-medium">Kontak</label>
+                    <input type="text" name="phone" id="phone" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5" value="{{ old('phone') }}">
                     @error('contact') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
                 </div>
 
@@ -41,7 +41,10 @@
                 </div>
 
                 <a href="{{ route('suppliers.index') }}" class="btn btn-secondary">Batal</a>
-                <button type="submit" class="btn btn-primary">Simpan</button>
+                <button type="submit" 
+                    class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded-md text-sm">
+                Simpan
+                </button>
             </form>
         </div>
     </div>

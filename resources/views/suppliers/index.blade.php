@@ -31,7 +31,7 @@
                         <tr class="border-b last:border-b-0 hover:bg-gray-50 dark:hover:bg-gray-800">
                             <td class="px-3 py-3 align-top">{{ $loop->iteration }}</td>
                             <td class="px-3 py-3 align-top">{{ $supplier->name }}</td>
-                            <td class="px-3 py-3 align-top">{{ $supplier->contact }}</td>
+                            <td class="px-3 py-3 align-top">{{ $supplier->phone }}</td>
                             <td class="px-3 py-3 align-top">{{ $supplier->address }}</td>
                             <td class="px-3 py-3 align-top text-right">
                                 <div class="inline-flex items-center justify-end space-x-2">

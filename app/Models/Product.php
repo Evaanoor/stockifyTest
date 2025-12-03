@@ -17,7 +17,7 @@ class Product extends Model
         'supplier_id',
         'name',
         'price',
-        'sku',
+        'stock',
         'description',
         'purchase_price',
         'selling_price',

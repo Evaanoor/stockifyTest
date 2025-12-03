@@ -64,7 +64,13 @@
             <label class="block text-gray-700 font-bold mb-2">Stok:</label>
             <input type="number" name="stock" required class="border rounded w-full p-2">
         </div>
-
+        <div class="mb-6">
+            <label class="block text-gray-700 dark:text-gray-300 font-bold mb-2">Harga Beli:</label>
+            <input type="number" name="purchase_price" required 
+                class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 
+                leading-tight focus:outline-none focus:shadow-outline dark:bg-gray-700 
+                dark:border-gray-600 dark:text-white">
+        </div>
         <button type="submit" 
                 class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
             Simpan

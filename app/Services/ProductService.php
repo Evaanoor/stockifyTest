@@ -19,7 +19,7 @@ class ProductService
     // ambil semua produk
     public function getAllProducts()
     {
-        return $this->productRepository->getAll();
+        return Product::with('attributes')->latest()->get();
     }
 
     // buat produk baru

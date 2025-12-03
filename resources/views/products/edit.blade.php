@@ -47,10 +47,8 @@
                 leading-tight focus:outline-none focus:shadow-outline dark:bg-gray-700 
                 dark:border-gray-600 dark:text-white">
         </div>
-        {{-- Bagian Atribut --}}
         <h4 class="text-lg font-semibold mt-6 mb-2">Atribut Produk</h4>
         <div id="product-attributes" class="border p-3 rounded mb-4 space-y-2">
-            {{-- Loop melalui atribut yang sudah ada --}}
             @forelse ($product->attributes as $attribute)
                 <div class="grid grid-cols-2 gap-4 attribute-row">
                     <div>
@@ -61,10 +59,8 @@
                         <label class="block mb-1 text-sm font-medium">Nilai Atribut</label>
                         <input type="text" name="attribute_values[]" class="bg-gray-50 border ... block w-full p-2.5" value="{{ $attribute->value }}">
                     </div>
-                    {{-- Tombol hapus per baris bisa ditambahkan di sini (butuh JS) --}}
                 </div>
             @empty
-                {{-- Tampilkan satu baris kosong jika belum ada atribut --}}
                 <div class="grid grid-cols-2 gap-4 attribute-row">
                     <div>
                         <label class="block mb-1 text-sm font-medium">Nama Atribut</label>
@@ -77,7 +73,6 @@
                 </div>
             @endforelse
         </div>
-        {{-- Tombol untuk menambah baris atribut baru (butuh JS) --}}
         <button type="button" id="add-attribute-btn" class="btn btn-secondary btn-sm mb-4">Tambah Atribut Lain</button>
 
         <button type="submit"

@@ -6,6 +6,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Repositories\Interfaces\ProductRepositoryInterface;
 use App\Repositories\Interfaces\StockTransactionRepositoryInterface;
+use App\Models\StockTransaction; 
+use App\Models\Product;
 
 class StockTransactionController extends Controller
 {
@@ -85,4 +87,72 @@ class StockTransactionController extends Controller
         ]);
         return redirect()->route('products.index')->with('success', 'Transaksi barang keluar berhasil dicatat dan menunggu konfirmasi.');
     }
+    public function indexPending(Request $request)
+    {
+        // 1. Ambil HANYA transaksi yang statusnya 'pending'
+        $pendingTransactions = StockTransaction::where('status', 'pending')
+                                            ->with('product', 'user') // Eager load relasi
+                                            ->orderBy('created_at', 'desc')
+                                            ->get();
+
+        // 2. Kirim data ke view 'stock.index'
+        // Variabel $pendingTransactions harus sama dengan di file Blade Anda
+        return view('stock.index', [
+            'pendingTransactions' => $pendingTransactions
+        ]);
+    }
+
+    /**
+     * FUNGSI BARU #2
+     * Mengkonfirmasi transaksi stok (dipanggil oleh tombol 'Confirm').
+     * Ini dipanggil oleh route 'stock.confirmIn'.
+     */
+    public function confirmTransaction(StockTransaction $transaction)
+    {
+        // 1. Cek dulu, jangan sampai dikonfirmasi dua kali
+        if ($transaction->status != 'pending') {
+            return redirect()->route('index.stock')->with('error', 'Transaksi ini sudah diproses.');
+        }
+
+        // 2. Ambil produk terkait
+        $product = Product::find($transaction->product_id);
+
+        // 3. Update stok produk
+        if ($transaction->type == 'in') {
+            $product->stock += $transaction->quantity; // Tambah stok
+        } else {
+            // Untuk barang keluar, cek dulu stoknya cukup atau tidak
+            if ($product->stock < $transaction->quantity) {
+                 return redirect()->route('index.stock')->with('error', 'Stok produk tidak mencukupi.');
+            }
+            $product->stock -= $transaction->quantity; // Kurangi stok
+        }
+        $product->save();
+
+        // 4. Update status transaksi
+        $transaction->status = 'confirmed';
+        $transaction->save();
+
+        return redirect()->route('index.stock')->with('success', 'Transaksi berhasil dikonfirmasi.');
+    }
+
+    /**
+     * FUNGSI BARU #3
+     * Membatalkan transaksi stok (dipanggil oleh tombol 'Cancel').
+     * Ini dipanggil oleh route 'stock.cancelIn'.
+     */
+    public function cancelTransaction(StockTransaction $transaction)
+    {
+        // 1. Cek dulu
+        if ($transaction->status != 'pending') {
+            return redirect()->route('index.stock')->with('error', 'Transaksi ini sudah diproses.');
+        }
+
+        // 2. Langsung ubah status (stok tidak perlu diubah)
+        $transaction->status = 'cancelled';
+        $transaction->save();
+
+        return redirect()->route('index.stock')->with('success', 'Transaksi berhasil dibatalkan.');
+    }
+
 }

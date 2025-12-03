@@ -39,7 +39,7 @@ class SupplierController extends Controller
     {
         $data = $request->validate([
             'name' => 'required|string|max:255',
-            'contact' => 'nullable|string|max:20',
+            'phone' => 'nullable|string|max:19',
             'address' => 'nullable|string',
         ]);
 
@@ -64,7 +64,7 @@ class SupplierController extends Controller
     {
         $data = $request->validate([
             'name' => 'required|string|max:255',
-            'contact' => 'nullable|string|max:20',
+            'phone' => 'nullable|string|max:19',
             'address' => 'nullable|string',
         ]);
 

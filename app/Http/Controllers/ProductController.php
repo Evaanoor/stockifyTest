@@ -62,6 +62,7 @@ class ProductController extends Controller
             'stock' => 'required|integer',
             'description' => 'nullable|string',
             'minimum_stock' => 'required|integer|min:0',
+            'purchase_price' => 'required|numeric',
         ]);
 
         // Validasi data atribut (jika dikirim)
@@ -93,6 +94,7 @@ class ProductController extends Controller
     public function edit($id)
     {
         $product = $this->productService->getProductById($id);
+        //dd($product->toArray());
         return view('products.edit', compact('product'));
     }
 
@@ -103,8 +105,33 @@ class ProductController extends Controller
             'description' => 'nullable|string',
             'price' => 'required|numeric',
             'stock' => 'required|integer',
+            'purchase_price' => 'required|numeric',
         ]);
 
+        $validatedAttributes = $request->validate([
+            'attribute_names' => 'nullable|array',
+            'attribute_names.*' => 'nullable|string|max:255',
+            'attribute_values' => 'nullable|array',
+            'attribute_values.*' => 'nullable|string|max:255',
+        ]);
+        $product = $this->productService->getProductById($id);
+        $this->productService->updateProduct($id, $validated);
+        $product->attributes()->delete();
+
+
+            if (!empty($validatedAttributes['attribute_names'])) {
+            foreach ($validatedAttributes['attribute_names'] as $index => $name) {
+                // Pastikan nama & nilai tidak kosong
+                if (!empty($name) && isset($validatedAttributes['attribute_values'][$index]) && !empty($validatedAttributes['attribute_values'][$index])) {
+                    
+                    // Panggil relasi di $product, BUKAN di $this->productService
+                    $product->attributes()->create([
+                        'name' => $name,
+                        'value' => $validatedAttributes['attribute_values'][$index],
+                    ]);
+                }
+            }
+        }
         $this->productService->updateProduct($id, $validated);
         return redirect()->route('products.index')->with('success', 'Produk berhasil diperbarui!');
     }
