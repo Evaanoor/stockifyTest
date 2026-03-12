@@ -13,10 +13,10 @@ class StockTransaction extends Model
     protected $fillable = [
         'product_id',
         'user_id',
-        'type', // Masuk/Keluar
+        'type', 
         'quantity',
         'date',
-        'status', // Pending/Diterima/Dikeluarkan
+        'status', 
         'notes',
     ];
     

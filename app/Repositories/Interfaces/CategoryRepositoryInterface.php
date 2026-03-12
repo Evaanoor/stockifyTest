@@ -33,7 +33,7 @@ interface CategoryRepositoryInterface
      * @param array $data
      * @return bool
      */
-    public function update(int $id, array $data): bool; // <-- Perubahannya di sini (diubah dari ?Category menjadi bool)
+    public function update(int $id, array $data): bool; 
 
     /**
      * Menghapus data kategori.

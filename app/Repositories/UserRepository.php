@@ -20,7 +20,7 @@ class UserRepository implements UserRepositoryInterface
     
     public function create(array $data): User
     {
-        // Enkripsi password sebelum disimpan ke database
+
         $data['password'] = Hash::make($data['password']);
         return User::create($data);
     }
@@ -34,7 +34,6 @@ class UserRepository implements UserRepositoryInterface
     {
         $user = $this->findById($id);
 
-        // Jika ada password baru, enkripsi sebelum diupdate
         if (!empty($data['password'])) {
             $data['password'] = Hash::make($data['password']);
         }

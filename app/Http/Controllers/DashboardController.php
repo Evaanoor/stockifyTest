@@ -44,7 +44,7 @@ class DashboardController extends Controller
     }
 
     /**
-     * untuk menampilkan Dashboard Admin.
+     *Dashboard Admin.
      */
     private function adminDashboard()
     {
@@ -55,7 +55,6 @@ class DashboardController extends Controller
         $pendingOutCount = $pendingTransactions->where('type', 'out')->count(); 
         $recentTransactions = $this->transactionRepo->getRecentTransactions(5);
 
-        // Ambil data produk untuk grafik
         $productsForChart = \App\Models\Product::orderBy('stock', 'desc') 
             ->limit(10) 
             ->pluck('stock', 'name') 
@@ -73,7 +72,7 @@ class DashboardController extends Controller
     }
 
     /**
-     * untuk menampilkan Dashboard Manajer.
+     *Dashboard Manajer.
      */
     private function managerDashboard()
     {
@@ -81,7 +80,6 @@ class DashboardController extends Controller
             ->orderBy('stock', 'asc')
             ->get();
         
-        // Ambil 5 transaksi terakhir yang DICATAT oleh manajer ini
         $myRecentTransactions = StockTransaction::where('user_id', Auth::id())
         ->with(['product']) 
         ->orderBy('created_at', 'desc')

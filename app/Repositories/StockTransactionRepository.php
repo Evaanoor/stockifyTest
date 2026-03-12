@@ -17,7 +17,7 @@ class StockTransactionRepository implements StockTransactionRepositoryInterface
 
     public function getPendingTransactions(): Collection
     {
-        // Ambil semua transaksi yang statusnya 'pending'
+
         return StockTransaction::with(['product', 'user'])
             ->where('status', 'pending')
             ->orderBy('created_at', 'desc')
@@ -38,16 +38,15 @@ class StockTransactionRepository implements StockTransactionRepositoryInterface
     }
     public function getAllPaginated(int $perPage = 15): LengthAwarePaginator
     {
-        return StockTransaction::with(['product', 'user']) // Eager load relasi
-            ->orderBy('created_at', 'desc') // Urutkan terbaru dulu
-            ->paginate($perPage); // Ambil data per halaman
+        return StockTransaction::with(['product', 'user']) 
+            ->orderBy('created_at', 'desc')
+            ->paginate($perPage); 
     }
     public function getTransactionsByUser(?int $userId): LengthAwarePaginator
     {
         $query = StockTransaction::with(['product', 'user'])
                 ->orderBy('created_at', 'desc');
 
-        // Terapkan filter user jika ada
         if ($userId) {
             $query->where('user_id', $userId);
         }

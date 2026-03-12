@@ -31,7 +31,6 @@ class ProductController extends Controller
     {
         $products = $this->productService->getAllProducts();
 
-        // menambahkan perhitungan profit di setiap produk
         foreach ($products as $product) {
         $product->profit = ($product->selling_price ?? 0) - ($product->purchase_price ?? 0);
         }
@@ -40,11 +39,11 @@ class ProductController extends Controller
 
     public function create()
     {
-        // Ambil data kategori dan supplier
+
         $categories = $this->categoryRepository->getAll();
         $suppliers = $this->supplierRepository->getAll();
         
-        // Kirim data ke view
+
         return view('products.create', [
             'categories' => $categories,
             'suppliers' => $suppliers
@@ -53,7 +52,7 @@ class ProductController extends Controller
 
     public function store(Request $request)
     {
-        // Validasi data produk utama
+
         $validatedProduct = $request->validate([
             'name' => 'required|string|max:255',
             'category_id' => 'required|exists:categories,id',
@@ -65,7 +64,7 @@ class ProductController extends Controller
             'purchase_price' => 'required|numeric',
         ]);
 
-        // Validasi data atribut (jika dikirim)
+
         $validatedAttributes = $request->validate([
             'attribute_names' => 'nullable|array',
             'attribute_names.*' => 'nullable|string|max:255',
@@ -73,10 +72,9 @@ class ProductController extends Controller
             'attribute_values.*' => 'nullable|string|max:255',
         ]);
 
-        // Simpan produk utama
-        $product = $this->productService->createProduct($validatedProduct); // Panggil method create biasa
+        $product = $this->productService->createProduct($validatedProduct); 
 
-        // Simpan atribut jika ada (tanpa transaction)
+        
         if (!empty($validatedAttributes['attribute_names'])) {
             foreach ($validatedAttributes['attribute_names'] as $index => $name) {
                 if (!empty($name) && isset($validatedAttributes['attribute_values'][$index]) && !empty($validatedAttributes['attribute_values'][$index])) {
@@ -121,10 +119,10 @@ class ProductController extends Controller
 
             if (!empty($validatedAttributes['attribute_names'])) {
             foreach ($validatedAttributes['attribute_names'] as $index => $name) {
-                // Pastikan nama & nilai tidak kosong
+     
                 if (!empty($name) && isset($validatedAttributes['attribute_values'][$index]) && !empty($validatedAttributes['attribute_values'][$index])) {
                     
-                    // Panggil relasi di $product, BUKAN di $this->productService
+                    
                     $product->attributes()->create([
                         'name' => $name,
                         'value' => $validatedAttributes['attribute_values'][$index],

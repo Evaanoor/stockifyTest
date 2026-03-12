@@ -26,23 +26,23 @@ use App\Http\Controllers\StockController;
 |
 */
 
-//Rute login
+//Route login
 Route::get('/login', [AuthController::class, 'create'])->name('login');
 Route::post('/login',[AuthController::class, 'store']);
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middleware('auth');
 
-//rute data user oleh admin
+//Route data user oleh admin
 Route::resource('users', UserController::class)
     ->middleware('auth', 'role:admin');
 
-//Route untuk Export dan import Produk khusus admin
+//Route  Export dan import Produk khusus admin
 Route::get('/products/export', [ProductController::class, 'export'])->name('products.export');
-//Route untuk Tampilkan Form Import (INI YANG HILANG)
+//Route  Tampilkan Form Import
 Route::get('/products/import/form', [ProductController::class, 'showImportForm'])->name('products.import.form');
-//Route untuk Proses Import
+//Route  Proses Import
 Route::post('/products/import', [ProductController::class, 'import'])->name('products.import.store');
 
-//Rute untuk admin dan manajer
+//Rute admin dan manajer
 Route::resource('products', ProductController::class)
     ->only(['destroy']) 
     ->middleware('auth', 'role:admin');
@@ -56,43 +56,43 @@ Route::resource('suppliers', SupplierController::class)
     ->middleware('auth', 'role:admin');
 
 
-//Rute untuk manajemen stock (manajer)
+//Rute manajemen stock / manajer
 Route::middleware(['auth', 'role:manager,admin'])->group(function () {
-    // Rute untuk form barang masuk
+    // Rute form barang masuk
     Route::get('/stock/in/create', [StockTransactionController::class, 'createIn'])
     ->name('stock.createIn');
-    // Rute untuk menyimpan data barang masuk
+    // Rute menyimpan data barang masuk
     Route::post('/stock/in', [StockTransactionController::class, 'storeIn'])
     ->name('stock.storeIn');
-    // Rute untuk form barang keluar
+    // Rute form barang keluar
     Route::get('/stock/out/create', [StockTransactionController::class, 'createOut'])
     ->name('stock.createOut');
-    // Rute untuk menyimpan data barang keluar
+    // Rute menyimpan data barang keluar
     Route::post('/stock/out', [StockTransactionController::class, 'storeOut'])
     ->name('stock.storeOut');
-    // Rute untuk menampilkan riwayat stok (History)
+    // Rute menampilkan riwayat stok (History)
     Route::get('/stock/history', [StockHistoryController::class, 'index'])
     ->name('stock.history');
     //rute laporan atau report stock
     Route::get('/reports/stock', [ReportController::class, 'stockReport'])
         ->name('reports.stock');
-    //Rute untuk form stock opname
+    //Rute form stock opname
     Route::get('/stock-opname', [StockOpnameController::class, 'index'])->name('stock_opname.index');
     //Rute proses simpan hasil stock opname
     Route::post('/stock-opname', [StockOpnameController::class, 'store'])->name('stock_opname.store');
-    //rute untuk konfirmasi stok
+    //rute konfirmasi stok
     Route::get('/stock/confirmation', [StockTransactionController::class, 'indexPending'])
     ->name('index.stock');
-    //rute untuk tombol konfirmnya
+    //rute tombol konfirmnya
     Route::patch('/stock/confirm/{transaction}', [StockTransactionController::class, 'confirmTransaction'])
     ->name('stock.confirmIn');
-    //rute untuk cancel
+    //rute cancel
     Route::delete('/stock/cancel/{transaction}', [StockTransactionController::class, 'cancelTransaction'])
     ->name('stock.cancelIn');
 });
 
-//Rute untuk staff
-// Rute untuk Staff Gudang
+//Rute staff
+// Rute Staff Gudang
 Route::middleware(['auth', 'role:staff'])->group(function () {
     
     // Halaman dashboard utama staff 

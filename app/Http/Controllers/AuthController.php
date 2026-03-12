@@ -48,16 +48,16 @@ class AuthController extends Controller
 }
 public function logout(Request $request)
     {
-        // 1. Logout pengguna
+      
         Auth::logout();
 
-        // 2. Invalidate session
+    
         $request->session()->invalidate();
 
-        // 3. Buat ulang token CSRF
+
         $request->session()->regenerateToken();
 
-        // 4. Arahkan kembali ke halaman login
+
         return redirect('/login')->with('success', 'Anda telah berhasil logout.');
     }
 }

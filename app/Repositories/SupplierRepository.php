@@ -8,25 +8,25 @@ use App\Repositories\Interfaces\SupplierRepositoryInterface;
 
 class SupplierRepository implements SupplierRepositoryInterface
 {
-    // READ: Ambil semua data Supplier
+    // READ
     public function getAll(): Collection
     {
         return Supplier::all();
     }
     
-    // CREATE: Simpan supplier baru
+    // CREATE
     public function create(array $data): Supplier
     {
         return Supplier::create($data);
     }
 
-    // FIND: Cari supplier berdasarkan ID
+    // FIND
     public function findById(int $id): ?Supplier
     {
         return Supplier::find($id);
     }
     
-    // UPDATE: Perbarui supplier
+    // UPDATE
     public function update(int $id, array $data): bool
     {
         $supplier = $this->findById($id);
@@ -36,7 +36,7 @@ class SupplierRepository implements SupplierRepositoryInterface
         return false;
     }
     
-    // DELETE: Hapus supplier
+    // DELETE
     public function delete(int $id): bool
     {
         return Supplier::destroy($id);

@@ -21,13 +21,13 @@ class StaffController extends Controller
 
     public function index()
     { 
-        // logic untuk mengambil daftar barang masuk/keluar yang harus dikonfirmasi
+        
         $barangMasukPending = collect();
         $barangKeluarPending = collect();
         return view('staff.dashboard', compact('barangMasukPending', 'barangKeluarPending')); 
     }
 
-    // Method untuk konfirmasi penerimaan barang (dipanggil oleh form)
+
     public function confirmIn(Request $request, $transactionId)
     {
         $success = $this->stockService->confirmTransaction($transactionId);
@@ -38,7 +38,7 @@ class StaffController extends Controller
         return redirect()->back()->with('error', 'Gagal mengkonfirmasi. Transaksi mungkin sudah diproses atau stok tidak cukup.');
     }
 
-    // Method untuk konfirmasi pengeluaran barang (dipanggil oleh form)
+
     public function confirmOut(Request $request, $transactionId)
     {
         $success = $this->stockService->confirmTransaction($transactionId);

@@ -54,7 +54,7 @@ class UserController extends Controller
             'role' => 'required|in:admin,manager,staff',
         ]);
         
-        // Hapus password dari data jika tidak diisi
+
         if (empty($data['password'])) {
             unset($data['password']);
         }

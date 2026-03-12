@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use App\Repositories\Interfaces\ProductRepositoryInterface;
 use App\Repositories\Interfaces\StockTransactionRepositoryInterface;
-use App\Models\Product; // Tambahkan ini
+use App\Models\Product;
 
 class StockOpnameController extends Controller
 {
@@ -23,11 +23,11 @@ class StockOpnameController extends Controller
     }
 
     /**
-     * Menampilkan halaman form Stock Opname
+     * Halaman form Stock Opname
      */
     public function index()
     {
-        // Ambil semua produk, urutkan A-Z
+ 
         $products = Product::orderBy('name', 'asc')->get(); 
         return view('stock_opname.index', ['products' => $products]);
     }
@@ -37,10 +37,10 @@ class StockOpnameController extends Controller
      */
     public function store(Request $request)
     {
-        // Validasi input: memastikan 'physical_stock' adalah array angka
+
         $request->validate([
             'physical_stock' => 'required|array',
-            'physical_stock.*' => 'required|integer|min:0', // Setiap item harus angka >= 0
+            'physical_stock.*' => 'required|integer|min:0', 
         ]);
 
         $physicalStocks = $request->input('physical_stock');
@@ -53,7 +53,7 @@ class StockOpnameController extends Controller
             $difference = $physicalCount - $recordedStock;
 
             if ($difference != 0) {
-                // membuat transaksi penyesuaian (tanpa transaction)
+            
                 $this->transactionRepo->create([
                     'product_id' => $productId,
                     'user_id' => Auth::id(),
@@ -63,7 +63,6 @@ class StockOpnameController extends Controller
                     'notes' => 'Stock Opname Adjustment',
                 ]);
 
-                // Update stok produk (tanpa transaction)
                 $product->stock = $physicalCount;
                 $product->save();
             }

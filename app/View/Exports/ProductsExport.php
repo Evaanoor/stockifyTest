@@ -4,9 +4,9 @@ namespace App\Exports;
 
 use App\Models\Product;
 use Maatwebsite\Excel\Concerns\FromCollection;
-use Maatwebsite\Excel\Concerns\WithHeadings; // Untuk header kolom
-use Maatwebsite\Excel\Concerns\WithMapping;  // Untuk memformat data
-use Illuminate\Support\Collection;           // Untuk return type
+use Maatwebsite\Excel\Concerns\WithHeadings; 
+use Maatwebsite\Excel\Concerns\WithMapping;  
+use Illuminate\Support\Collection;          
 
 class ProductsExport implements FromCollection, WithHeadings, WithMapping
 {
@@ -15,7 +15,7 @@ class ProductsExport implements FromCollection, WithHeadings, WithMapping
      */
     public function collection(): Collection
     {
-        // Ambil semua produk beserta relasinya (Category dan Supplier)
+
         return Product::with(['category', 'supplier'])->get();
     }
 
@@ -45,9 +45,9 @@ class ProductsExport implements FromCollection, WithHeadings, WithMapping
         return [
             $product->id,
             $product->name,
-            $product->category->name ?? 'N/A', // Tampilkan nama kategori
-            $product->supplier->name ?? 'N/A', // Tampilkan nama supplier
-            $product->selling_price,           // Gunakan selling_price
+            $product->category->name ?? 'N/A',
+            $product->supplier->name ?? 'N/A', 
+            $product->selling_price,     
             $product->stock,
             $product->minimum_stock,
             $product->description,

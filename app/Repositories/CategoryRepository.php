@@ -14,19 +14,19 @@ class CategoryRepository implements CategoryRepositoryInterface
         return Category::all();
     }
     
-    // CREATE: Simpan kategori baru
+    // CREATE
     public function create(array $data): Category
     {
         return Category::create($data);
     }
 
-    // FIND: Cari kategori berdasarkan ID
+    // FIND
     public function findById(int $id): ?Category
     {
         return Category::find($id);
     }
     
-    // UPDATE: Perbarui kategori
+    // UPDATE
     public function update(int $id, array $data): bool
     {
         $category = $this->findById($id);
@@ -36,7 +36,7 @@ class CategoryRepository implements CategoryRepositoryInterface
         return false;
     }
     
-    // DELETE: Hapus kategori
+    // DELETE
     public function delete(int $id): bool
     {
         return Category::destroy($id);

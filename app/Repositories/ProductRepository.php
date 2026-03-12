@@ -12,7 +12,7 @@ class ProductRepository implements ProductRepositoryInterface
     public function getAllSortedByName(): Collection
     {
         return Product::with(['category', 'supplier'])
-            ->orderBy('name', 'asc') // Urutkan berdasarkan nama A-Z
+            ->orderBy('name', 'asc')
             ->get();
     }
     public function getProductsFilteredByCategory(?int $categoryId): Collection

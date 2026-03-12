@@ -12,10 +12,10 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('categories', function (Blueprint $table) {
-            $table->id(); // Kolom id (Primary Key, Auto Increment)
-            $table->string('name')->unique(); // Kolom nama kategori
+            $table->id(); 
+            $table->string('name')->unique(); 
             $table->text('description')->nullable();
-            $table->timestamps(); // Kolom created_at dan updated_at
+            $table->timestamps(); 
         });
     }
 

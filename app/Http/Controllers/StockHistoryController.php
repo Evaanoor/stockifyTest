@@ -15,7 +15,7 @@ class StockHistoryController extends Controller
     }
 
     /**
-     * Menampilkan halaman riwayat transaksi stok
+     * Halaman riwayat transaksi stok
      */
     public function index()
     {

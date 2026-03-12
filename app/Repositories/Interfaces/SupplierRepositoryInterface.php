@@ -5,10 +5,6 @@ namespace App\Repositories\Interfaces;
 use App\Models\Supplier;
 use Illuminate\Database\Eloquent\Collection;
 
-/**
- * Ini adalah kontrak untuk SupplierRepository.
- * Setiap class repository untuk supplier HARUS memiliki semua method ini.
- */
 interface SupplierRepositoryInterface
 {
     /**
@@ -19,30 +15,30 @@ interface SupplierRepositoryInterface
 
     /**
      * Membuat data supplier baru.
-     * @param array $data Data untuk supplier baru
-     * @return Supplier Model supplier yang baru dibuat
+     * @param array $data
+     * @return Supplier
      */
     public function create(array $data): Supplier;
 
     /**
      * Mencari supplier berdasarkan ID.
-     * @param int $id ID supplier yang dicari
-     * @return Supplier|null Model supplier jika ditemukan, atau null jika tidak
+     * @param int $id 
+     * @return Supplier|null 
      */
     public function findById(int $id): ?Supplier;
     
     /**
      * Memperbarui data supplier.
-     * @param int $id ID supplier yang akan diupdate
-     * @param array $data Data baru untuk supplier
-     * @return bool True jika berhasil, false jika gagal
+     * @param int $id
+     * @param array $data 
+     * @return bool 
      */
     public function update(int $id, array $data): bool;
     
     /**
      * Menghapus supplier berdasarkan ID.
-     * @param int $id ID supplier yang akan dihapus
-     * @return bool True jika berhasil, false jika gagal
+     * @param int $id 
+     * @return bool 
      */
     public function delete(int $id): bool;
 }

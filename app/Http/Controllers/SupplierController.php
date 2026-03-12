@@ -16,7 +16,7 @@ class SupplierController extends Controller
     }
 
     /**
-     * Menampilkan daftar semua supplier.
+     * Daftar semua supplier.
      */
     public function index()
     {
@@ -25,7 +25,7 @@ class SupplierController extends Controller
     }
 
     /**
-     * Menampilkan form untuk membuat supplier baru.
+     * Form untuk membuat supplier baru.
      */
     public function create()
     {
@@ -33,7 +33,7 @@ class SupplierController extends Controller
     }
 
     /**
-     * Menyimpan supplier baru ke database
+     * Menyimpan supplier baru ke db
      */
     public function store(Request $request)
     {
@@ -49,7 +49,7 @@ class SupplierController extends Controller
     }
 
     /**
-     * Menampilkan form untuk mengedit supplier
+     * Form untuk mengedit supplier
      */
     public function edit($id)
     {
@@ -58,7 +58,7 @@ class SupplierController extends Controller
     }
 
     /**
-     * Memperbarui data supplier di database
+     * Memperbarui data supplier di db
      */
     public function update(Request $request, $id)
     {
@@ -74,7 +74,7 @@ class SupplierController extends Controller
     }
 
     /**
-     * Menghapus supplier dari database
+     * Menghapus supplier dari db
      */
     public function destroy($id)
     {
